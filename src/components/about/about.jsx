@@ -41,9 +41,8 @@ const About = ({ variant }) => (
           aria-hidden="true"
         >
           <span className="about-text">{line}</span>
-          {variant === "slices" && (
-            <span className="about-text about-slice">{line}</span>
-          )}
+          {/* Top half of the off-register entrance; see about.css. */}
+          <span className="about-text about-slice">{line}</span>
         </span>
       ))}
     </p>

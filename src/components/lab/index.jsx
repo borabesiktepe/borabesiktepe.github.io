@@ -128,8 +128,13 @@ const VARIANTS = [
 const ABOUTS = [
   {
     id: "now",
-    title: "Şu anki hâli: Mürekkep bandı",
-    text: "Her satırın üstünden soldan sağa siyah bir bant geçiyor, yazı altında basılıyor, bant sağa çekilip satırı açıyor. Satırlar yukarıdan aşağı sırayla.",
+    title: "Şu anki hâli: Kayık baskı, tık tık tık",
+    text: "Seçtiğin kayık baskının yeni hâli: sayfa açıldığında her satır ortadan kesik, üst yarı sola, alt yarı sağa kaymış duruyor. Sonra yukarıdan aşağı her satır tek karede yerine oturuyor.",
+  },
+  {
+    id: "ink",
+    title: "Mürekkep bandı",
+    text: "Bir önceki canlı hâli: her satırın üstünden soldan sağa siyah bir bant geçiyor, yazı altında basılıyor, bant sağa çekilip satırı açıyor.",
   },
   {
     id: "redact",

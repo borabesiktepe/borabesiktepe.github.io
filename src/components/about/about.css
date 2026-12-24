@@ -44,74 +44,44 @@
   position: relative;
   width: fit-content;
   max-width: 100%;
-  --at: calc(0.35s + var(--n) * 0.12s);
+  --at: calc(0.75s + var(--n) * 0.17s);
 }
 
-/* Entrance: an ink bar wipes across each line left to right, the words are
-   printed under it, and the bar pulls away to the right. Lines go one after
-   another, top to bottom, with hard starts and stops. */
+/* Entrance: every line opens printed off-register, cut in half across the
+   middle, the top half pushed left and the bottom half right. Then, top to
+   bottom, each line snaps into register in a single frame: tick, tick, tick.
+   The top half is a second copy of the line (.about-slice). */
 .about-text {
+  --dir: 1;
   display: inline-block;
   max-width: 100%;
   font: inherit;
   letter-spacing: inherit;
-  animation: about-print 0.8s linear both;
+  clip-path: inset(50% -10% -20% -10%);
+  animation: about-snap 0.01s steps(1, end) both;
   animation-delay: var(--at);
 }
 
-.about-line::after {
-  content: "";
+.about-slice {
+  --dir: -1;
   position: absolute;
-  inset: -0.03em -0.06em -0.06em -0.04em;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  pointer-events: none;
-  animation: about-bar 0.8s both;
-  animation-delay: var(--at);
+  top: 0;
+  left: 0;
+  clip-path: inset(-20% -10% 50% -10%);
 }
 
-@keyframes about-bar {
-  0% {
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+@keyframes about-snap {
+  from {
+    transform: translateX(calc(var(--dir) * 0.14em));
   }
-  45% {
-    transform: scaleX(1);
-    transform-origin: 0 50%;
-  }
-  46% {
-    transform: scaleX(1);
-    transform-origin: 100% 50%;
-    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
-  }
-  100% {
-    transform: scaleX(0);
-    transform-origin: 100% 50%;
-  }
-}
-
-@keyframes about-print {
-  0%,
-  45% {
-    opacity: 0;
-    transform: translateX(-0.08em);
-  }
-  45.1% {
-    opacity: 1;
-    transform: translateX(-0.08em);
-  }
-  70%,
-  100% {
-    opacity: 1;
+  to {
     transform: none;
   }
 }
 
-/* The contact strip slides up once the last line is printed. */
+/* The contact strip slides up once the last line has snapped. */
 .about-strip {
-  animation: about-strip-in 0.5s cubic-bezier(0.8, 0, 0.2, 1) 1.1s both;
+  animation: about-strip-in 0.5s cubic-bezier(0.8, 0, 0.2, 1) 1.5s both;
 }
 
 @keyframes about-strip-in {
@@ -228,7 +198,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .about-text,
-  .about-line::after,
   .about-strip {
     animation: none;
   }
