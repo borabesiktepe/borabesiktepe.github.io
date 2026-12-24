@@ -14,9 +14,9 @@ import Layout from "../Layout";
 const Lab = lazy(() => import("../components/lab"));
 
 const TITLES = {
-    "/": "Bora Beşiktepe",
-    "/artworks": "Artworks | Bora Beşiktepe",
-    "/about": "About | Bora Beşiktepe",
+    "/": "Bora Beşiktepe | Digital Illustrator",
+    "/artworks": "Artworks by Bora Beşiktepe",
+    "/about": "About Bora Beşiktepe | Illustrator from İstanbul",
     "/lab": "Lab | Bora Beşiktepe",
 };
 

@@ -216,6 +216,25 @@
       }
     ]
   },
+  "/art/bora-besiktepe-portrait-2026.png": {
+    "full": "/art/web/bora-besiktepe-portrait-2026.webp",
+    "width": 3832,
+    "height": 4790,
+    "sizes": [
+      {
+        "src": "/art/web/bora-besiktepe-portrait-2026-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/art/web/bora-besiktepe-portrait-2026-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/art/web/bora-besiktepe-portrait-2026-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
   "/art/i4d67of.jpg": {
     "full": "/art/i4d67of.jpg",
     "width": 1080,

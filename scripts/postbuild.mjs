@@ -9,21 +9,67 @@ import { readFileSync, writeFileSync } from "node:fs";
 const SITE = "https://borabesiktepe.com";
 const base = readFileSync("dist/index.html", "utf8");
 
+const artworks = JSON.parse(
+  readFileSync("src/components/artworks-page/artworks.json", "utf8"),
+);
+const manifest = JSON.parse(readFileSync("src/utils/art-manifest.json", "utf8"));
+
+const LINKS = `
+        <a href="/">Bora Beşiktepe</a>
+        <a href="/artworks">Artworks</a>
+        <a href="/about">About</a>
+        <a href="https://www.instagram.com/borabesiktepe/">Instagram</a>
+        <a href="https://www.artstation.com/borabesiktepe">ArtStation</a>`;
+
+// The plain text crawlers read before React runs. Without this every page
+// would carry the home page's text and look like a copy of it.
+const fallback = (h1, text) => `<main style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
+      <h1>${h1}</h1>
+      <p>${text}</p>
+      <nav>${LINKS}
+      </nav>
+    </main>`;
+
+// Google's ProfilePage markup: tells it /about is the page about this person.
+const profilePage = `
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": "${SITE}/about#profile",
+    "url": "${SITE}/about",
+    "name": "About Bora Beşiktepe",
+    "isPartOf": { "@id": "${SITE}/#website" },
+    "mainEntity": { "@id": "${SITE}/#person" }
+  }
+  </script>`;
+
 const ROUTES = [
   {
     path: "artworks",
-    title: "Artworks | Bora Beşiktepe",
+    title: "Artworks by Bora Beşiktepe",
     description: "Digital portraits and illustrations by Bora Beşiktepe, a self-taught illustrator from İstanbul.",
+    body: fallback(
+      "Artworks by Bora Beşiktepe",
+      `${artworks.length} digital portraits and illustrations by Bora Beşiktepe, drawn between ${artworks.at(-1).year} and ${artworks[0].year}.`,
+    ),
   },
   {
     path: "about",
-    title: "About | Bora Beşiktepe",
-    description: "About Bora Beşiktepe: self-taught digital illustrator and engineer from İstanbul, Türkiye.",
+    title: "About Bora Beşiktepe | Illustrator from İstanbul",
+    description: "About Bora Beşiktepe: self-taught digital illustrator and engineer from İstanbul, Türkiye, drawing digital portraits.",
+    body: fallback(
+      "About Bora Beşiktepe",
+      "Bora Beşiktepe is a self-taught digital illustrator and engineer from İstanbul, Türkiye, drawing digital portraits.",
+    ),
+    head: profilePage,
   },
 ];
 
-const swap = (html, { path, title, description }) =>
+const swap = (html, { path, title, description, body, head = "" }) =>
   html
+    .replace(/<main style=[\s\S]*?<\/main>/, body ?? "$&")
+    .replace("</head>", `${head}\n</head>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
     .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${title}`)
@@ -54,10 +100,6 @@ writeFileSync(
 
 // Sitemap with every artwork listed as an image of the artworks page, so
 // they can show up in Google Images under the name.
-const artworks = JSON.parse(
-  readFileSync("src/components/artworks-page/artworks.json", "utf8"),
-);
-const manifest = JSON.parse(readFileSync("src/utils/art-manifest.json", "utf8"));
 const today = new Date().toISOString().slice(0, 10);
 const images = artworks
   .map(
