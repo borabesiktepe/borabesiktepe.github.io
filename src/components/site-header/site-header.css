@@ -4,6 +4,7 @@
   z-index: 100;
   display: flex;
   align-items: stretch;
+  box-sizing: border-box; /* the 1px rule sits inside --header-h */
   height: var(--header-h);
   background: var(--paper);
   border-bottom: var(--rule);

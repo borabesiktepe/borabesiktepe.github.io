@@ -33,6 +33,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-sizing: border-box; /* match the site header: rule inside --header-h */
   height: var(--header-h);
   padding: 0 var(--gutter);
   border-bottom: var(--rule);
