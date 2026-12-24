@@ -48,19 +48,19 @@ const ROUTES = [
   {
     path: "artworks",
     title: "Artworks by Bora Beşiktepe",
-    description: "Digital portraits and illustrations by Bora Beşiktepe, a self-taught illustrator from İstanbul.",
+    description: "Digital drawings and illustrations by Bora Beşiktepe, a self-taught illustrator from İstanbul.",
     body: fallback(
       "Artworks by Bora Beşiktepe",
-      `${artworks.length} digital portraits and illustrations by Bora Beşiktepe, drawn between ${artworks.at(-1).year} and ${artworks[0].year}.`,
+      `${artworks.length} digital drawings and illustrations by Bora Beşiktepe, drawn between ${artworks.at(-1).year} and ${artworks[0].year}.`,
     ),
   },
   {
     path: "about",
     title: "About Bora Beşiktepe | Illustrator from İstanbul",
-    description: "About Bora Beşiktepe: self-taught digital illustrator and engineer from İstanbul, Türkiye, drawing digital portraits.",
+    description: "About Bora Beşiktepe: self-taught digital illustrator and engineer from İstanbul, Türkiye, making digital drawings.",
     body: fallback(
       "About Bora Beşiktepe",
-      "Bora Beşiktepe is a self-taught digital illustrator and engineer from İstanbul, Türkiye, drawing digital portraits.",
+      "Bora Beşiktepe is a self-taught digital illustrator and engineer from İstanbul, Türkiye, making digital drawings.",
     ),
     head: profilePage,
   },

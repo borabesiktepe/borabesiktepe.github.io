@@ -10,6 +10,14 @@ const CONTACTS = [
 
 // The bio set as a poster. Display words are written in capitals in the
 // source so Turkish İ stays correct (CSS uppercasing would give I).
+const LINES = [
+  <><b className="about-box">SELF-TAUGHT</b> <i>illustrator</i></>,
+  <><i>&amp;</i> ENGINEER <i>making</i></>,
+  <><b className="about-box">DIGITAL</b> DRAWINGS</>,
+  <><i>from</i> İSTANBUL,</>,
+  <>TÜRKİYE.</>,
+];
+
 const About = () => (
   <motion.main
     className="about"
@@ -22,23 +30,18 @@ const About = () => (
 
     <p
       className="about-manifesto"
-      aria-label="Self-taught illustrator and engineer, drawing digital portraits, from İstanbul, Türkiye."
+      aria-label="Self-taught illustrator and engineer, making digital drawings, from İstanbul, Türkiye."
     >
-      <span className="about-line" aria-hidden="true">
-        <b className="about-box">SELF-TAUGHT</b> <i>illustrator</i>
-      </span>
-      <span className="about-line" aria-hidden="true">
-        <i>&amp;</i> ENGINEER <i>drawing</i>
-      </span>
-      <span className="about-line" aria-hidden="true">
-        <b className="about-box">DIGITAL</b> PORTRAITS
-      </span>
-      <span className="about-line" aria-hidden="true">
-        <i>from</i> İSTANBUL,
-      </span>
-      <span className="about-line" aria-hidden="true">
-        TÜRKİYE.
-      </span>
+      {LINES.map((line, i) => (
+        <span
+          key={i}
+          className="about-line"
+          style={{ "--n": i }}
+          aria-hidden="true"
+        >
+          <span className="about-text">{line}</span>
+        </span>
+      ))}
     </p>
 
     <div className="about-strip t-mono">
