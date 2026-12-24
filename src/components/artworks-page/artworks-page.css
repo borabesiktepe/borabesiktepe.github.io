@@ -91,8 +91,10 @@
   gap: 0.12em;
   /* The baseline sits 0.69em down and the top of the 2's foot bar 0.137em
      above it, so at 0.552em the rule lands exactly on that bar's top edge
-     and the bar reads as part of the rule. */
-  height: calc(var(--band-size) * 0.552);
+     and the bar reads as part of the rule. The numerals are lifted 0.04em
+     and the band is 0.04em shorter, which crops more off the top while the
+     bottom stays on the bar. */
+  height: calc(var(--band-size) * 0.512);
   margin: 0 calc(var(--gutter) * -1) clamp(18px, 2.2vw, 28px);
   padding-left: var(--gutter);
   overflow: hidden;
@@ -108,7 +110,7 @@
 }
 
 .artworks-yearband span {
-  margin-left: -0.04em;
+  margin: -0.04em 0 0 -0.04em;
   font: inherit;
   letter-spacing: inherit;
 }
