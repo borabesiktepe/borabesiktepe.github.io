@@ -1,5 +1,5 @@
 /* Works: a sticky title bar with year tabs, then one block per year that
-   opens with a giant cropped numeral. Cards are framed in 1px rules. */
+   opens with a giant numeral standing on a rule. Cards are framed in 1px rules. */
 
 .artworks-layout {
   min-height: calc(100vh - var(--header-h));
@@ -89,7 +89,10 @@
   --band-size: clamp(110px, 16vw, 280px);
   display: flex;
   gap: 0.12em;
-  height: calc(var(--band-size) * 0.56);
+  /* Archivo's digits are 0.70em tall. With a 0.74em line box the baseline
+     falls 0.705em down, so a band exactly that tall stands every digit on
+     the rule below and keeps the tops whole. */
+  height: 0.705em;
   margin: 0 calc(var(--gutter) * -1) clamp(18px, 2.2vw, 28px);
   padding-left: var(--gutter);
   overflow: hidden;
@@ -98,7 +101,7 @@
   font-variation-settings: "wdth" 62;
   font-weight: 900;
   font-size: var(--band-size);
-  line-height: 0.72;
+  line-height: 0.74;
   letter-spacing: -0.04em;
   white-space: nowrap;
   user-select: none;
