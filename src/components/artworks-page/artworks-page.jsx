@@ -9,6 +9,8 @@ const ALL_YEARS = "all";
 
 // Card width at each grid breakpoint in artworks-page.css (4, 3, 2 columns).
 const GRID_SIZES = "(max-width: 820px) 50vw, (max-width: 1100px) 34vw, 26vw";
+// A year with one work may show it across two columns or the whole row.
+const SOLO_SIZES = "(max-width: 820px) 100vw, (max-width: 1100px) 68vw, 52vw";
 
 const artworks = [...artworksData].sort(
   (a, b) => Number(b.year) - Number(a.year)
@@ -16,7 +18,8 @@ const artworks = [...artworksData].sort(
 
 const years = [...new Set(artworks.map((artwork) => artwork.year))];
 
-const ArtworksPage = () => {
+// variant is set only by the /lab page, to try layouts side by side.
+const ArtworksPage = ({ variant }) => {
   const [selectedYear, setSelectedYear] = useState(ALL_YEARS);
   const [openIndex, setOpenIndex] = useState(null);
 
@@ -47,7 +50,9 @@ const ArtworksPage = () => {
 
   return (
     <motion.div
-      className="artworks-layout"
+      className={
+        variant ? `artworks-layout artworks-v-${variant}` : "artworks-layout"
+      }
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -85,7 +90,11 @@ const ArtworksPage = () => {
             {yearGroups.map((group) => (
               <motion.section
                 key={group.year}
-                className="artworks-year"
+                className={
+                  group.items.length === 1
+                    ? "artworks-year is-solo"
+                    : "artworks-year"
+                }
                 layout
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -118,7 +127,13 @@ const ArtworksPage = () => {
                           <span className="artwork-card-frame">
                             <img
                               {...artImage(artwork.imageUrl)}
-                              sizes={GRID_SIZES}
+                              sizes={
+                                variant && group.items.length === 1
+                                  ? variant === "full"
+                                    ? "100vw"
+                                    : SOLO_SIZES
+                                  : GRID_SIZES
+                              }
                               alt={`Bora Beşiktepe, artwork from ${artwork.year}`}
                               loading={index < 8 ? "eager" : "lazy"}
                               decoding="async"

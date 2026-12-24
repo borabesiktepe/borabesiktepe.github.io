@@ -1,0 +1,33 @@
+/* Lab layouts for Works: what a year with a single work does with the empty
+   columns beside it. The live page marks such a year with .is-solo. */
+
+/* Two columns: the one work is drawn twice as wide, same 4:5 frame. */
+.artworks-v-span2 .artworks-year.is-solo .artworks-grid > li {
+  grid-column: span 2;
+}
+
+/* Whole row: the work runs across the full width as a wide crop, like a
+   poster band; the viewer still opens the whole drawing. */
+.artworks-v-full .artworks-year.is-solo .artworks-grid > li {
+  grid-column: 1 / -1;
+}
+
+.artworks-v-full .artworks-year.is-solo .artwork-card-frame {
+  aspect-ratio: 21 / 9;
+}
+
+.artworks-v-full .artworks-year.is-solo .artwork-card-frame img {
+  object-position: 50% 30%;
+}
+
+@media (max-width: 1100px) {
+  .artworks-v-full .artworks-year.is-solo .artwork-card-frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 820px) {
+  .artworks-v-full .artworks-year.is-solo .artwork-card-frame {
+    aspect-ratio: 4 / 3;
+  }
+}

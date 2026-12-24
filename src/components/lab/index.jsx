@@ -3,8 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import LabHero from "./lab-hero";
 import LabLoader from "./lab-loader";
 import About from "../about";
+import ArtworksPage from "../artworks-page/artworks-page";
 import "./lab-about.css";
 import "./lab.css";
+import "./lab-works.css";
 
 // Unlisted test page (noindex, not in the sitemap). /lab shows every variant
 // of the home hero at desktop and phone size; /lab?v=<id> shows one at the
@@ -121,6 +123,25 @@ const VARIANTS = [
     round: 3,
     title: "Mercek",
     text: "Videodaki şişen “STORIES” satırları gibi: harfler satırın ortasında büyüyüp uçlarda eziliyor, mercekten bakılıyormuş gibi, sonra düzleşip isme dönüyor.",
+  },
+];
+
+// Works layouts: what a year with a single work does with the empty columns.
+const WORKS = [
+  {
+    id: "now",
+    title: "Şu anki hâli",
+    text: "Karşılaştırma için: tek eserli yıllarda (2026, 2023, 2022) eser tek sütunda, sağı boş.",
+  },
+  {
+    id: "span2",
+    title: "İki sütun",
+    text: "Konuştuğumuz: o yıl tek eser varsa aynı 4:5 çerçevede iki sütun genişliğinde, yani iki kat büyük. Künye yok. Telefonda tam genişlik.",
+  },
+  {
+    id: "full",
+    title: "Tam satır",
+    text: "Bir adım ileri: tek eser bütün satır boyunca geniş bir bant olarak kırpılıyor, afiş şeridi gibi. Tıklayınca çizimin tamamı açılıyor.",
   },
 ];
 
@@ -263,9 +284,9 @@ function Overview() {
         <p className="t-mono">Lab · gizli sayfa, Google’da görünmez</p>
         <h1 className="t-display">Animasyon denemeleri</h1>
         <p className="lab-intro">
-          En üstte yeni: About sayfasındaki yazıların sayfa açılırken nasıl
-          geleceği için alternatifler. Altında ana sayfadaki ismin ve yükleme
-          ekranının eski denemeleri duruyor. Hepsi gerçek sayfa, masaüstü ve
+          En üstte yeni: Works sayfasında tek eserli yılların düzeni. Altında
+          About yazılarının girişi, ana sayfadaki ismin ve yükleme ekranının
+          eski denemeleri duruyor. Hepsi gerçek sayfa, masaüstü ve
           telefon boyutunda. Her kartta “Tekrar oynat” var; tam ekran bakmak
           için başlığa tıkla.
         </p>
@@ -273,7 +294,18 @@ function Overview() {
 
       <section className="lab-round">
         <h2 className="lab-round-title t-mono">
-          Yeni · About sayfası: yazıların girişi
+          Yeni · Works: tek eserli yıllar
+        </h2>
+        <ol className="lab-list">
+          {WORKS.map((v, i) => (
+            <Card key={v.id} v={v} i={i} label={`W${i + 1}`} param="w" />
+          ))}
+        </ol>
+      </section>
+
+      <section className="lab-round">
+        <h2 className="lab-round-title t-mono">
+          About sayfası: yazıların girişi
         </h2>
         <ol className="lab-list">
           {ABOUTS.map((v, i) => (
@@ -358,6 +390,7 @@ export default function Lab() {
   const [params] = useSearchParams();
   const variant = params.get("v");
   const about = params.get("a");
+  const works = params.get("w");
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -367,6 +400,9 @@ export default function Lab() {
     return () => meta.remove();
   }, []);
 
+  if (works && WORKS.some((v) => v.id === works)) {
+    return <ArtworksPage variant={works} />;
+  }
   if (about && ABOUTS.some((v) => v.id === about)) {
     return <Single variant={about} about />;
   }
