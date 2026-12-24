@@ -1,0 +1,189 @@
+/* Lab entrances for the About poster. "now" is the live ink bar; every other
+   variant swaps the animations on .about-text and the bar (.about-line::after).
+   Each line has --n (0-4) and --at (its start time). */
+
+.about-v-redact .about-text,
+.about-v-mask .about-text,
+.about-v-sides .about-text,
+.about-v-frames .about-text,
+.about-v-slices .about-text,
+.about-v-scan .about-text,
+.about-v-stretch .about-text {
+  animation-timing-function: linear;
+  animation-duration: 0.8s;
+}
+
+.about-v-mask .about-line::after,
+.about-v-sides .about-line::after,
+.about-v-frames .about-line::after,
+.about-v-slices .about-line::after,
+.about-v-stretch .about-line::after {
+  content: none;
+}
+
+/* Redact: the whole text starts blacked out like a censored file; the bars
+   are cut away one by one, each in a single frame. */
+.about-v-redact .about-text {
+  animation: none;
+}
+
+.about-v-redact .about-line::after {
+  transform: scaleX(1);
+  animation: lab-about-redact 0.01s steps(1, end) both;
+  animation-delay: calc(0.6s + var(--n) * 0.22s);
+}
+
+@keyframes lab-about-redact {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Mask: each line slides up from behind its own baseline. */
+.about-v-mask .about-text {
+  animation: lab-about-mask 0.9s cubic-bezier(0.65, 0.05, 0.12, 0.99) both;
+  animation-delay: var(--at);
+}
+
+@keyframes lab-about-mask {
+  from {
+    clip-path: inset(0% -10% 100% -10%);
+    transform: translateY(100%);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% -10%);
+    transform: none;
+  }
+}
+
+/* Frames: the same rise, but in four hard frames like stop-motion. */
+.about-v-frames .about-text {
+  animation: lab-about-mask 0.6s steps(4, end) both;
+  animation-delay: calc(0.3s + var(--n) * 0.16s);
+}
+
+/* Sides: lines shoot in from alternate sides, speeding up, and stop dead. */
+.about-v-sides .about-line {
+  --dir: -1;
+}
+
+.about-v-sides .about-line:nth-child(even) {
+  --dir: 1;
+}
+
+.about-v-sides .about-text {
+  animation: lab-about-side 0.5s cubic-bezier(0.7, 0, 0.84, 0) both;
+  animation-delay: var(--at);
+}
+
+@keyframes lab-about-side {
+  from {
+    transform: translateX(calc(var(--dir) * 110vw));
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Slices: each line cut in half; the top half comes from the left, the
+   bottom from the right, they stand misaligned for a moment, then snap. */
+.about-v-slices .about-line {
+  --dir: 1;
+}
+
+.about-v-slices .about-text {
+  clip-path: inset(50% -10% -20% -10%);
+  animation: lab-about-slice 0.9s both;
+  animation-delay: var(--at);
+}
+
+.about-v-slices .about-slice {
+  --dir: -1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  clip-path: inset(-20% -10% 50% -10%);
+}
+
+@keyframes lab-about-slice {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * 60vw));
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  1% {
+    opacity: 1;
+  }
+  55%,
+  80% {
+    opacity: 1;
+    transform: translateX(calc(var(--dir) * 0.14em));
+    animation-timing-function: steps(1, end);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scan: a thin ink bar runs along each line and leaves the words behind. */
+.about-v-scan .about-text {
+  animation: lab-about-scan-text 0.7s cubic-bezier(0.7, 0, 0.3, 1) both;
+  animation-delay: var(--at);
+}
+
+.about-v-scan .about-line::after {
+  right: auto;
+  width: 0.22em;
+  transform: none;
+  animation: lab-about-scan-bar 0.7s cubic-bezier(0.7, 0, 0.3, 1) both;
+  animation-delay: var(--at);
+}
+
+@keyframes lab-about-scan-text {
+  from {
+    clip-path: inset(-20% 100% -20% -10%);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+@keyframes lab-about-scan-bar {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  99% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Stretch: the capitals open from condensed to full width (Archivo's width
+   axis), line by line. */
+.about-v-stretch .about-text {
+  animation: lab-about-stretch 1.1s cubic-bezier(0.65, 0.05, 0.12, 0.99) both;
+  animation-delay: var(--at);
+}
+
+@keyframes lab-about-stretch {
+  from {
+    opacity: 0;
+    font-variation-settings: "wdth" 62;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    font-variation-settings: "wdth" 100;
+  }
+}

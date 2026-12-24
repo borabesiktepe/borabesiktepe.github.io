@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import LabHero from "./lab-hero";
 import LabLoader from "./lab-loader";
+import About from "../about";
+import "./lab-about.css";
 import "./lab.css";
 
 // Unlisted test page (noindex, not in the sitemap). /lab shows every variant
@@ -122,6 +124,50 @@ const VARIANTS = [
   },
 ];
 
+// About page entrances: how the poster lines arrive when the page opens.
+const ABOUTS = [
+  {
+    id: "now",
+    title: "Şu anki hâli: Mürekkep bandı",
+    text: "Her satırın üstünden soldan sağa siyah bir bant geçiyor, yazı altında basılıyor, bant sağa çekilip satırı açıyor. Satırlar yukarıdan aşağı sırayla.",
+  },
+  {
+    id: "redact",
+    title: "Sansür kalkıyor",
+    text: "Sayfa açıldığında bütün metin siyah bantlarla karartılmış, gizli bir belge gibi. Bantlar yukarıdan aşağı tek tek, her biri tek karede kesilip kalkıyor.",
+  },
+  {
+    id: "mask",
+    title: "Maske",
+    text: "Her satır kendi çizgisinin altından yukarı çıkıyor, bir yarıktan beliriyormuş gibi. En sakin ve editoryal olanı.",
+  },
+  {
+    id: "frames",
+    title: "Kare kare",
+    text: "Maskeyle aynı yükseliş ama akıcı değil: dört sert karede, stop-motion gibi.",
+  },
+  {
+    id: "sides",
+    title: "İki yandan",
+    text: "Satırlar sırayla bir soldan bir sağdan hızlanarak fırlıyor ve frensiz, tek hamlede yerinde duruyor.",
+  },
+  {
+    id: "slices",
+    title: "Kayık baskı",
+    text: "Her satır ortadan ikiye kesik; üst yarı soldan, alt yarı sağdan geliyor, bir an hizasız kayık baskı gibi duruyor, sonra tek karede oturuyor.",
+  },
+  {
+    id: "scan",
+    title: "Tarayıcı",
+    text: "İnce siyah bir çubuk her satırın üstünden soldan sağa geçiyor ve arkasında yazıyı bırakıyor, fotokopi makinesi gibi.",
+  },
+  {
+    id: "stretch",
+    title: "Genişleme",
+    text: "Büyük harfler dar hâlden tam genişliğe açılıyor (Archivo fontunun genişlik ekseniyle), satır satır.",
+  },
+];
+
 // Loading screen ideas, shown on their own above the entrances.
 const LOADERS = [
   {
@@ -138,7 +184,7 @@ const ROUND_2 = VARIANTS.filter((v) => v.round === 2);
 // An iframe drawn at a real device size and scaled down to the box width,
 // so the hero lays out exactly as it would on that screen. Changing `play`
 // reloads it, which replays the entrance.
-function Frame({ id, width, height, label, play }) {
+function Frame({ id, width, height, label, play, param = "v" }) {
   const box = useRef(null);
   const [scale, setScale] = useState(0.3);
 
@@ -161,7 +207,7 @@ function Frame({ id, width, height, label, play }) {
         <iframe
           key={play}
           title={`${id} ${label}`}
-          src={`/lab?v=${id}&p=${play}`}
+          src={`/lab?${param}=${id}&p=${play}`}
           width={width}
           height={height}
           loading="lazy"
@@ -175,7 +221,7 @@ function Frame({ id, width, height, label, play }) {
   );
 }
 
-function Card({ v, i, label }) {
+function Card({ v, i, label, param = "v" }) {
   const [play, setPlay] = useState(0);
   return (
     <li className="lab-card">
@@ -184,7 +230,7 @@ function Card({ v, i, label }) {
           {label ?? String(i + 1).padStart(2, "0")} · {v.id}
         </span>
         <h2>
-          <a href={`/lab?v=${v.id}`} target="_blank" rel="noreferrer">
+          <a href={`/lab?${param}=${v.id}`} target="_blank" rel="noreferrer">
             {v.title} <span aria-hidden="true">↗</span>
           </a>
         </h2>
@@ -198,8 +244,8 @@ function Card({ v, i, label }) {
         </button>
       </div>
       <div className="lab-card-frames">
-        <Frame id={v.id} width={2560} height={1264} label="Masaüstü (senin ekranın)" play={play} />
-        <Frame id={v.id} width={390} height={844} label="Telefon" play={play} />
+        <Frame id={v.id} width={2560} height={1264} label="Masaüstü (senin ekranın)" play={play} param={param} />
+        <Frame id={v.id} width={390} height={844} label="Telefon" play={play} param={param} />
       </div>
     </li>
   );
@@ -210,14 +256,26 @@ function Overview() {
     <main className="lab" lang="tr">
       <header className="lab-head">
         <p className="t-mono">Lab · gizli sayfa, Google’da görünmez</p>
-        <h1 className="t-display">İsmin girişi</h1>
+        <h1 className="t-display">Animasyon denemeleri</h1>
         <p className="lab-intro">
-          BORA BEŞİKTEPE yazısının sayfa açılırken nasıl geleceği için
-          alternatifler. Hepsi gerçek ana sayfa, renk tersleme dahil, masaüstü
-          ve telefon boyutunda. Her kartta “Tekrar oynat” var; tam ekran bakmak
+          En üstte yeni: About sayfasındaki yazıların sayfa açılırken nasıl
+          geleceği için alternatifler. Altında ana sayfadaki ismin ve yükleme
+          ekranının eski denemeleri duruyor. Hepsi gerçek sayfa, masaüstü ve
+          telefon boyutunda. Her kartta “Tekrar oynat” var; tam ekran bakmak
           için başlığa tıkla.
         </p>
       </header>
+
+      <section className="lab-round">
+        <h2 className="lab-round-title t-mono">
+          Yeni · About sayfası: yazıların girişi
+        </h2>
+        <ol className="lab-list">
+          {ABOUTS.map((v, i) => (
+            <Card key={v.id} v={v} i={i} label={`A${i + 1}`} param="a" />
+          ))}
+        </ol>
+      </section>
 
       <section className="lab-round">
         <h2 className="lab-round-title t-mono">
@@ -268,12 +326,16 @@ function Overview() {
 
 // Full-size view of one variant, with a replay button when it is not inside
 // one of the overview's frames.
-function Single({ variant }) {
+function Single({ variant, about }) {
   const [play, setPlay] = useState(0);
   const framed = window.self !== window.top;
   return (
     <>
-      <LabHero key={play} variant={variant} />
+      {about ? (
+        <About key={play} variant={variant} />
+      ) : (
+        <LabHero key={play} variant={variant} />
+      )}
       {!framed && (
         <button
           type="button"
@@ -290,6 +352,7 @@ function Single({ variant }) {
 export default function Lab() {
   const [params] = useSearchParams();
   const variant = params.get("v");
+  const about = params.get("a");
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -299,6 +362,9 @@ export default function Lab() {
     return () => meta.remove();
   }, []);
 
+  if (about && ABOUTS.some((v) => v.id === about)) {
+    return <Single variant={about} about />;
+  }
   if (variant === "loader") return <LabLoader />;
   if (variant && VARIANTS.some((v) => v.id === variant)) {
     return <Single variant={variant} />;

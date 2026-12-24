@@ -18,9 +18,10 @@ const LINES = [
   <>TÜRKİYE.</>,
 ];
 
-const About = () => (
+// `variant` is only set by the /lab page, to compare other entrances.
+const About = ({ variant }) => (
   <motion.main
-    className="about"
+    className={variant ? `about about-v-${variant}` : "about"}
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     exit={{ opacity: 0 }}
@@ -40,6 +41,9 @@ const About = () => (
           aria-hidden="true"
         >
           <span className="about-text">{line}</span>
+          {variant === "slices" && (
+            <span className="about-text about-slice">{line}</span>
+          )}
         </span>
       ))}
     </p>

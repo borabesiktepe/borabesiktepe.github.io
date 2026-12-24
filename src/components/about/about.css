@@ -51,7 +51,8 @@
    printed under it, and the bar pulls away to the right. Lines go one after
    another, top to bottom, with hard starts and stops. */
 .about-text {
-  display: inline;
+  display: inline-block;
+  max-width: 100%;
   font: inherit;
   letter-spacing: inherit;
   animation: about-print 0.8s linear both;
