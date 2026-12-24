@@ -1,0 +1,79 @@
+/* The contact strip along the bottom of every page (see index.jsx). */
+
+.site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  border-top: var(--rule);
+  background: var(--paper);
+  animation: fade-in 0.5s ease 1.3s both;
+}
+
+.site-footer > * {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 var(--gutter);
+  white-space: nowrap;
+}
+
+.site-footer-info {
+  flex: 1;
+  color: var(--ink-soft);
+}
+
+.site-footer a {
+  border-left: var(--rule);
+  -webkit-user-drag: none;
+  transition: background-color 0.12s ease;
+}
+
+.site-footer a:hover {
+  background: var(--ink);
+}
+
+.site-footer a:hover,
+.site-footer a:hover * {
+  color: var(--paper);
+}
+
+.site-footer a:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (max-width: 820px) {
+  .site-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site-footer-info {
+    grid-column: 1 / -1;
+    border-bottom: var(--rule);
+    min-height: 38px;
+  }
+
+  .site-footer > * {
+    padding: 0 14px;
+    font-size: 10px;
+  }
+
+  .site-footer a {
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .site-footer a:first-of-type {
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer {
+    animation: none;
+  }
+}

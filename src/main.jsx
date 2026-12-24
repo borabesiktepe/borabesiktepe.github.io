@@ -8,6 +8,7 @@ import Routes from './pages/routes'
 import './index.css'
 import Loader from './components/loader'
 import SiteHeader from './components/site-header'
+import SiteFooter from './components/site-footer'
 import { FEATURED, HOME_SIZES, artImage } from './utils/art'
 
 // The loader shows for at least MIN_MS so it never flashes, and at most MAX_MS
@@ -69,6 +70,7 @@ export default function App() {
         <BrowserRouter>
           <SiteHeader />
           <Routes />
+          <SiteFooter />
         </BrowserRouter>
       )}
     </>

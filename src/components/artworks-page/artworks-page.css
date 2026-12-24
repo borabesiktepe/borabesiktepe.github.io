@@ -3,6 +3,8 @@
 
 .artworks-layout {
   min-height: calc(100vh - var(--header-h));
+  /* Room for the fixed site footer. */
+  padding-bottom: var(--footer-h);
 }
 
 .artworks-content {

@@ -16,7 +16,7 @@ function NoPage() {
         display: "grid",
         alignContent: "center",
         gap: 24,
-        minHeight: "calc(100vh - var(--header-h))",
+        minHeight: "calc(100vh - var(--header-h) - var(--footer-h))",
         padding: "0 var(--gutter)",
       }}
     >

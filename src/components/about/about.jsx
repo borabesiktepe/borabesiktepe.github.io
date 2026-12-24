@@ -1,12 +1,5 @@
 import { motion } from "framer-motion";
-import artworks from "../artworks-page/artworks.json";
 import "./about.css";
-
-const CONTACTS = [
-  { label: "Email", href: "mailto:borabesiktepe@gmail.com" },
-  { label: "Instagram", href: "https://www.instagram.com/borabesiktepe/" },
-  { label: "ArtStation", href: "https://www.artstation.com/borabesiktepe" },
-];
 
 // The bio set as a poster. Display words are written in capitals in the
 // source so Turkish İ stays correct (CSS uppercasing would give I).
@@ -46,23 +39,6 @@ const About = ({ variant }) => (
         </span>
       ))}
     </p>
-
-    <div className="about-strip t-mono">
-      <span className="about-strip-info">
-        {artworks.length} works · © {new Date().getFullYear()}
-      </span>
-      {CONTACTS.map((c) => (
-        <a
-          key={c.label}
-          href={c.href}
-          {...(c.href.startsWith("http")
-            ? { target: "_blank", rel: "noreferrer" }
-            : {})}
-        >
-          {c.label} <span aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </div>
   </motion.main>
 );
 

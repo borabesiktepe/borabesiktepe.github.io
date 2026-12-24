@@ -6,12 +6,6 @@ import "./home.css";
 // sits in the centre. On the home page the panels are pure display: no click,
 // drag or selection.
 
-const CONTACTS = [
-  { label: "Instagram", href: "https://www.instagram.com/borabesiktepe/" },
-  { label: "ArtStation", href: "https://www.artstation.com/borabesiktepe" },
-  { label: "Email", href: "mailto:borabesiktepe@gmail.com" },
-];
-
 const preventDrag = (event) => event.preventDefault();
 
 // Capitals in the source keep Ş and İ correct.
@@ -75,22 +69,6 @@ function Home() {
             <NameLine key={text} text={text} line={line} />
           ))}
         </h1>
-
-        <div className="home-strip t-mono">
-          <span className="home-strip-info">Based in İstanbul</span>
-          {CONTACTS.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              draggable={false}
-              {...(c.href.startsWith("http")
-                ? { target: "_blank", rel: "noreferrer" }
-                : {})}
-            >
-              {c.label} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
       </div>
     </motion.main>
   );
